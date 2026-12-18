@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ficha do canal: a Regra 3-3-3 pra criar um canal no YouTube do zero. Território, formato e primeiro vídeo.">
+<title>Ficha do canal</title>
+<meta name="claude:search" content="Ficha interativa para planejar um canal no YouTube do zero com a Regra 3-3-3: três perguntas para achar o território, três perguntas para o formato e o estilo de produção, e três critérios para avaliar o primeiro vídeo depois de publicar. Tem botões que copiam prompts para uma IA, modelos de título e tipos de thumb, e uma ficha resumo ao lado. Visual minimalista em branco, preto e vermelho, como um planner ou checklist de criação de canal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f1f1);--soft:light-dark(#606060,#aaaaaa);--red:#ff0033;--redt:light-dark(#d4002a,#ff5c75);--chip:light-dark(#f2f2f2,#272727);--chiph:light-dark(#e5e5e5,#3f3f3f);--line:light-dark(#e5e5e5,#2e2e2e);--field:light-dark(#ffffff,#121212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:0;border-bottom:1px solid var(--line)}
+.kick{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:4px;padding:3px 8px;margin-bottom:10px}
+header h1{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.01em}
+header p{margin:.45rem 0 0;max-width:66ch;color:var(--soft)}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:1.3rem 0 1.1rem}
+.steps button{background:var(--chip);border:0;border-radius:8px;padding:0 16px;min-height:44px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px}
+.steps button:hover{background:var(--chiph)}
+.steps button.done::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.steps button.on{background:var(--ink);color:var(--bg)}
+.prog{height:4px;background:var(--line);margin:0 calc(-1 * max(5vw,16px))}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+</style>
+<header class="band">
+  <div class="wrap">
+    <span class="kick">Regra 3-3-3</span>
+    <h1>Ficha do canal</h1>
+    <p>Três perguntas pra achar o seu território, três perguntas pra definir como você grava e três critérios pra avaliar o primeiro vídeo depois de publicar. Não é regra do YouTube: é um jeito de organizar as suas decisões. A ficha fica salva neste navegador.</p>
+    <nav class="steps" id="steps" aria-label="Blocos"></nav>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<style>
+main.band{padding-top:clamp(22px,3vw,36px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ex{background:var(--chip);border-radius:12px;padding:10px 14px;margin-bottom:20px;font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dec{margin:0;color:var(--redt);font-weight:500;font-size:14px}
+#step h2{font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:-.01em;margin:.25rem 0 .5rem}
+.how{color:var(--soft);margin:0 0 1.2rem;max-width:62ch}
+.blk{border-top:1px solid var(--line);padding-top:1.2rem;margin-top:1.4rem}
+.blk h3{font-size:18px;font-weight:500;margin-bottom:.3rem}
+.blk>p{margin:0 0 .8rem;color:var(--soft);font-size:15px}
+.moment{margin-top:2rem;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--redt)}
+.moment::after{content:"";flex:1;height:1px;background:var(--line)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;margin-right:8px;flex:none}
+label.f{display:block;margin:.9rem 0 0;font-weight:500;font-size:15px}
+label.f span{display:block;color:var(--soft);font-weight:400;font-size:14px}
+label.f.q{display:flex;align-items:flex-start}
+input[type=text],input[type=url],input[type=number],input[type=date],textarea{width:100%;font-size:16px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;min-height:44px}
+input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{min-height:64px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.pick2,.pick3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.pick2,.pick3{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--chip);border:2px solid transparent;border-radius:12px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.opt:hover{background:var(--chiph)}
+.opt b{font-size:16px;font-weight:500}
+.opt span{color:var(--soft);font-size:14px}
+.opt.on{border-color:var(--ink);background:var(--bg)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:.8rem;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--red);margin-top:2px;flex:none}
+.chk span small{display:block;color:var(--soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border-radius:8px;padding:0 14px;min-height:44px;background:var(--chip);font-weight:500;font-size:15px;cursor:pointer;position:relative}
+.chips label:has(input:checked){background:var(--ink);color:var(--bg)}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.ang{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:17px;font-weight:500;margin-top:6px}
+.ang input{flex:1 1 180px;margin-top:0}
+.radios{display:grid;gap:6px;margin-top:6px}
+.radios label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px}
+.radios label:has(input:checked){border-color:var(--ink)}
+.radios input{accent-color:var(--red);width:18px;height:18px}
+.fmt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.fmt.win{border-color:var(--ink)}
+.fmt input[type=text]{font-weight:500;margin-top:0;border-color:transparent;padding-left:0;font-size:17px}
+.fmt input[type=text]:focus{border-color:var(--ink);padding-left:12px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin-top:8px}
+.sl label{grid-column:1/-1;font-size:14px;font-weight:500}
+.sl label span{color:var(--soft);font-weight:400}
+.sl output{font-weight:500;text-align:right}
+.score{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.bar{flex:1 1 120px;height:4px;background:var(--chiph);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.score b{font-size:16px;font-weight:500}
+.tag{font-size:13px;font-weight:500;border-radius:4px;padding:3px 8px;background:var(--red);color:#fff}
+.btn{border:0;background:var(--chip);border-radius:999px;padding:0 18px;min-height:44px;font-weight:500;font-size:15px}
+.btn:hover{background:var(--chiph)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:2.2rem;flex-wrap:wrap}
+.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.cmp th{font-weight:500;color:var(--soft);font-size:14px}
+.cmp td:first-child{font-weight:500}
+.later{border:1px dashed var(--chiph);border-radius:12px;padding:18px;margin-top:12px;color:var(--soft)}
+.later b{color:var(--ink);display:block;font-weight:500;margin-bottom:4px}
+.hint{background:var(--chip);border-radius:12px;padding:14px 16px;margin-top:14px}
+.hint small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.qbox{margin-top:1.1rem}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qh .num{width:32px;height:32px;font-size:16px;margin:0}
+.qh b{display:block;font-weight:500;font-size:16px;line-height:1.35}
+.qh small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.qbox textarea,.qbox input[type=text]{margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.seg button,.chipb{border:0;background:var(--chip);border-radius:8px;padding:0 16px;min-height:44px;font-weight:500;font-size:15px}
+.seg button:hover,.chipb:hover{background:var(--chiph)}
+.seg button.on,.chipb.on{background:var(--ink);color:var(--bg)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.hint b{font-weight:500}
+.gen{border:2px solid var(--ink);border-radius:12px;padding:20px;margin-top:2rem}
+.gen small{color:var(--redt);font-weight:700;font-size:13px}
+.gen h3{font-size:22px;font-weight:700;margin:.3rem 0 .4rem}
+.gen p{margin:0 0 6px;color:var(--soft)}
+.genbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.genbtns .btn.pri{background:var(--red);color:#fff}
+.sheet{display:block;width:100%;max-width:600px;margin-top:14px;border:1px solid var(--line);border-radius:8px}
+.aiopt{margin-top:16px}
+.aiopt summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:44px;display:flex;align-items:center}
+.crit{font-size:16px;font-weight:700;margin:1.4rem 0 .2rem}
+.lk{margin-top:.8rem}
+.lk p{margin:0;font-weight:500}
+.lk .seg{margin-top:8px}
+.lk .seg button{padding:0 12px;font-size:14px}
+.opt .tag{margin-left:6px;vertical-align:middle}
+.thumbopt svg{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:var(--bg);margin-bottom:8px}
+.plano{background:var(--ink);color:var(--bg);border-radius:12px;padding:20px;margin-top:2rem}
+.plano small{color:var(--red);font-weight:700;font-size:13px}
+.plano h3{font-size:24px;font-weight:700;margin:.3rem 0 .4rem}
+.plano p{margin:0 0 14px;opacity:.85}
+.plano .btn.pri{background:var(--red);color:#fff;display:inline-flex;align-items:center;text-decoration:none}
+.note a,.later a{color:inherit}
+.addrow{display:flex;gap:8px;align-items:flex-start}
+.addrow input{flex:1}
+.addrow .btn{margin-top:6px;flex:none}
+.err{color:var(--redt);font-size:13px;margin:4px 0 0;min-height:0}
+.links{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.links li{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:8px;padding:4px 4px 4px 12px;font-size:14px}
+.links a{flex:1;color:var(--ink);overflow-wrap:anywhere}
+.x{border:0;background:transparent;width:36px;height:36px;border-radius:6px;font-size:20px;line-height:1;color:var(--soft)}
+.x:hover{background:var(--chiph)}
+.ai{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 4px}
+.ai .note{margin:0;flex:1 1 220px}
+.ai textarea{flex:1 1 100%;min-height:140px}
+.note{font-size:14px;color:var(--soft);margin-top:.6rem}
+</style>
+<style>
+.ficha{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:16px}
+@media(max-width:860px){.ficha{position:static}}
+.ficha h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.row{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:12px 10px;min-height:44px}
+.row:hover{background:var(--chip)}
+.row.on{background:var(--chip);border-radius:8px;border-top-color:transparent}
+.row small{display:block;font-size:13px;color:var(--soft)}
+.row small .three{color:var(--redt);font-weight:700}
+.row b{display:block;font-size:16px;font-weight:500;line-height:1.3}
+.row em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:2px}
+.row b.empty{color:var(--soft);font-weight:400}
+.row .part{margin-top:8px}
+.row .pend{display:inline-block;font-size:13px;border:1px dashed var(--chiph);border-radius:4px;padding:1px 6px;color:var(--soft);font-weight:400}
+.mini{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:8px;font-size:13px;color:var(--soft)}
+.mini .bar{height:3px}
+.fbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#copied{font-size:14px;margin-top:8px;min-height:1.4em;color:var(--soft)}
+#copyBox{width:100%;min-height:160px;margin-top:8px;display:none}
+</style>
+<main class="band">
+  <div class="wrap grid">
+    <section id="step" aria-live="polite"></section>
+    <aside class="ficha" aria-label="Ficha do canal">
+      <h2>Ficha do canal</h2>
+      <div id="rows"></div>
+      <div class="fbtn">
+        <button class="btn sm" id="seeSheet">Ver minha ficha</button><button class="btn sm" id="copy">Copiar pra IA</button>
+        <button class="btn sm" id="reset">Apagar tudo</button>
+      </div>
+      <div id="copied"></div>
+      <textarea id="copyBox" readonly aria-label="Texto da ficha"></textarea>
+    </aside>
+  </div>
+</main>
+
+<script>
+{
+const KEY='ficha-canal-333-v6';
+const BLOCKS=[['3 perguntas','Território'],['3 perguntas','Formato'],['3 critérios','Teste e veredito']];
+const Q=[['O que eu faço no meu tempo livre sem ninguém mandar?','O que te faz perder a noção do tempo? Sobre o que você conversaria por horas?'],['Que vídeo eu pararia tudo pra assistir?','Quais canais você vê toda semana? Que vídeo te dá vontade de criar o seu?'],['O que eu quero viver ou explorar nos próximos anos?','O que você faria mesmo se ninguém assistisse?']];
+const FORMATOS=[['Documental','Investiga uma história real, com pesquisa e narração.'],['Vídeo-ensaio','Desenvolve uma ideia ou opinião, costurando referências.'],['Explicativo e educacional','Explica como algo funciona.'],['Tutorial / How-to','Ensina a fazer, passo a passo.'],['Vlog','Acompanha a sua vida ou uma experiência.'],['Desafios e experimentos','Você testa algo e mostra o resultado.'],['Podcasts e entrevistas','Conversa com outras pessoas.'],['Reviews e unboxing','Avalia produtos.'],['Reações e comentários','Reage ou comenta algo que já existe.'],['Gameplay','Joga e mostra o jogo.'],['Programas e competições','Um quadro com regras, participantes e episódios.']];
+const IMGS=[['Talking head','você falando pra câmera'],['Gravação em campo','filmando fora, nos lugares'],['Hands-on','mãos fazendo'],['Captura de tela','gravando a tela'],['Montagem de imagens','imagens e vídeos de arquivo'],['Motion graphics','textos e gráficos animados'],['Animação 2D',''],['Animação 3D',''],['Whiteboard','desenhando enquanto explica'],['POV','câmera no seu ponto de vista'],['Encenação','cenas encenadas'],['Personagem virtual','avatar ou VTuber']];
+const PLANO='https://curious.com.br/oplano';
+const ESTILO=[['aparecer','Eu quero aparecer?',[['sim','Sim','aparecendo'],['voz','Só a voz','só com a voz'],['nao','Não','sem aparecer']]],['fala','Como eu falo melhor?',[['roteiro','Com roteiro','com roteiro'],['espontaneo','Espontâneo','espontâneo']]]];
+const TIT=['Por que parei de [algo que muita gente faz]: o que aprendi','Minha opinião honesta depois de [quanto tempo] de [o que você testou]','Você está fazendo [algo que todo mundo faz] ERRADO.','Por que escolho [o que você escolheu] em vez de [opção oposta]','Esqueça [ferramenta que todo mundo usa], é assim que eu [o que você faz] agora','Este SIMPLES TRUQUE de [seu tema] mudou tudo pra mim','7 coisas que especialistas em [seu tema] fazem e você provavelmente não','[Um problema do dia a dia do seu público]? 4 erros comuns pra evitar','Por que você tem dificuldade em [algo que as pessoas não conseguem fazer]. 5 VERDADES!','Construindo meu [o que você sonha construir] com [limite de dinheiro ou tempo]'];
+const P=(x,y,s=1,c='var(--ink)')=>`<circle cx="${x}" cy="${y}" r="${11*s}" fill="${c}"/><path d="M${x-21*s} 90Q${x-21*s} ${y+15*s} ${x} ${y+15*s}Q${x+21*s} ${y+15*s} ${x+21*s} 90Z" fill="${c}"/>`;
+const B=(x,y,w,hh,c='var(--ink)')=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2" fill="${c}"/>`;
+const SV=inner=>`<svg viewBox="0 0 160 90" aria-hidden="true">${inner}</svg>`;
+const THUMB=[
+ ['Rosto + frase','Você de um lado, com uma expressão forte, e uma frase grande do outro.',SV(P(120,40,1.3)+B(12,22,74,13)+B(12,41,56,13,'var(--red)'))],
+ ['Antes e depois','A tela dividida ao meio, mostrando a mudança, com uma seta no meio.',SV(B(0,0,80,90,'var(--chiph)')+P(40,44,1,'var(--soft)')+P(120,44)+'<path d="M68 52h18" stroke="var(--red)" stroke-width="5"/><path d="M84 44l10 8-10 8z" fill="var(--red)"/>')],
+ ['Número gigante','Um número enorme que resume o vídeo, como 18, 3 dias ou 1:45.',SV('<text x="10" y="78" font-size="70" font-weight="800" font-family="Roboto,Arial,sans-serif" fill="var(--red)">18</text>'+P(126,42,1.1))],
+ ['Objeto em destaque','Um objeto sozinho no centro, fundo limpo e um texto curto.',SV(B(44,8,72,9)+'<circle cx="80" cy="44" r="15" fill="var(--red)"/>'+B(76,58,8,12)+B(64,70,32,7))],
+ ['Cenário + palavra','Um lugar grande e marcante, com uma ou duas palavras em caixa alta em cima.',SV(B(18,8,124,16)+B(10,52,16,38,'var(--soft)')+B(30,40,14,50)+B(48,58,20,32,'var(--soft)')+B(72,30,12,60)+B(88,48,22,42,'var(--soft)')+B(114,36,14,54)+B(132,56,18,34,'var(--soft)'))],
+ ['Mapa ou diagrama','Um mapa, gráfico ou esquema simples, com uma seta mostrando o ponto principal.',SV('<path d="M20 30Q40 12 70 22T130 20Q150 40 128 62T70 72Q30 80 22 56Z" fill="var(--soft)"/><path d="M40 66Q70 40 104 38" fill="none" stroke="var(--red)" stroke-width="5"/><path d="M100 28l14 9-14 9z" fill="var(--red)"/>')],
+ ['Grade de itens','Vários itens organizados, como num ranking ou coleção.',SV(B(12,10,40,32,'var(--soft)')+B(60,10,40,32,'var(--soft)')+B(108,10,40,32,'var(--red)')+B(12,48,40,32,'var(--soft)')+B(60,48,40,32,'var(--soft)')+B(108,48,40,32,'var(--soft)'))],
+ ['Duas pessoas','Um encontro, uma entrevista ou um confronto, com os dois rostos lado a lado.',SV(P(44,42)+P(116,42,1,'var(--soft)')+'<text x="80" y="56" text-anchor="middle" font-size="30" font-weight="800" font-family="Roboto,Arial,sans-serif" fill="var(--red)">×</text>')],
+ ['Proibido','Um símbolo de proibido ou um X em cima de algo conhecido, e você ao lado.',SV(B(26,24,42,42,'var(--soft)')+'<circle cx="47" cy="45" r="26" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M29 27l36 36" stroke="var(--red)" stroke-width="6"/>'+P(122,42))],
+ ['Ilustração','Um personagem ou desenho no lugar de uma foto.',SV('<circle cx="62" cy="46" r="30" fill="none" stroke="var(--ink)" stroke-width="5"/><circle cx="52" cy="40" r="6" fill="var(--ink)"/><circle cx="72" cy="40" r="6" fill="var(--ink)"/><path d="M48 56q14 12 28 0" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>'+B(104,26,44,11)+B(104,43,32,11,'var(--red)'))]];
+const VER=[['Continuar','Quero repetir e o processo cabe na minha vida.'],['Ajustar','O tema ainda me interessa, mas o formato, a apresentação ou o trabalho precisam mudar.'],['Recomeçar','Não quero seguir produzindo sobre esse assunto.']];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const br=v=>{if(!v)return'';const p=v.split('-');return p[2]+'/'+p[1]};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const blank=()=>({step:0,ex:false,links:[],tpls:[],thumbType:'',tipo:'',ideia:'',q:['','',''],terrSel:[],terr:'',formatos:[],formatoOutro:'',est:{aparecer:'',fala:''},imgs:[],big:'',tit:'',thumb:'',pub:false,lk:{},horas:'',veredito:'',acao:''});
+
+let s;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const fmt=()=>s.formatos.map(f=>f==='Outro'?s.formatoOutro:f).filter(Boolean).join(' + ');
+const estilo=()=>[...ESTILO.map(e=>{const o=e[2].find(x=>x[0]===s.est[e[0]]);return o?o[2]:''}),s.imgs.join(' + ')].filter(Boolean).join(', ');
+const done=i=>[!!s.terr,!!fmt()&&ESTILO.every(e=>s.est[e[0]])&&s.imgs.length>0,s.pub&&!!s.veredito][i];
+
+const answers=()=>Q.map((q,i)=>`${i+1}. ${q[0]}\n${s.q[i].trim()||(i===1&&s.links.length?'':'(sem resposta)')}${i===1&&s.links.length?`${s.q[i].trim()?'\n':''}Links:\n${s.links.map(l=>'- '+l).join('\n')}`:''}`).join('\n\n');
+const ctx='Estou usando a Regra 3-3-3 pra criar um canal no YouTube do zero. É um jeito de organizar as decisões em três blocos: território (sobre o que eu gravaria), formato (como eu gravaria) e primeiro vídeo (o teste que mostra se eu faria o segundo).';
+const PROMPTS={
+ terr:()=>`# Me ajude a definir o território do meu canal no YouTube\n\n${ctx}\n\n**Território** não é um nicho fechado. É uma área ampla, onde cabem vários vídeos diferentes, que nasce do que eu já faço, do que eu assisto e do que eu quero viver. O recorte mais específico vem depois, no primeiro vídeo.\n\n## Minhas respostas\n\n${s.tipo==='sei'&&s.ideia?`Sou do tipo Arquiteto: já tenho uma ideia em mente: ${s.ideia}\n\n`:s.tipo==='nao'?'Sou do tipo Explorador: ainda não sei sobre o que falar.\n\n':''}${answers()}\n\n## O que eu preciso\n\n- Se houver links e você conseguir abri-los, olhe os canais e vídeos pra me entender melhor.\n- Aponte os temas que se repetem nas minhas respostas.\n- Sugira 3 territórios possíveis, cada um em poucas palavras (por exemplo, "música e criatividade"), com uma frase dizendo por que combina comigo.\n- Se algo não estiver claro, me faça até 2 perguntas antes de sugerir.\n- Não sugira um nicho fechado nem fórmulas de crescimento.`,
+ tit:()=>{const tp=s.tpls.length?s.tpls.map(i=>TIT[i]):TIT;const th=s.thumbType!==''?THUMB[+s.thumbType]:null;
+  return `# Me ajude a criar o título e a thumb do primeiro vídeo do meu canal\n\n${ctx}\n\n## O vídeo\n\n- Big idea: ${s.big||'(ainda não defini)'}\n- Território: ${s.terr||'(ainda não defini)'}\n- Formato: ${fmt()||'(ainda não defini)'}${estilo()?', '+estilo():''}\n\n## Modelos de título que eu gostei\n\n${tp.map(t=>'- '+t).join('\n')}\n\n## O que eu preciso\n\n- Use os modelos acima pra sugerir 5 títulos pra essa big idea. Pode adaptar os modelos.\n- O título deve dizer o que a pessoa ganha assistindo, sem prometer o que o vídeo não entrega.\n${th?`- Pra thumb, eu escolhi o tipo "${th[0]}" (${th[1]}). Sugira 3 ideias de thumb desse tipo que completem o título sem repetir as mesmas palavras.`:'- Sugira também 3 ideias de thumb que completem o título sem repetir as mesmas palavras.'}\n- Me pergunte qual combinação de título e thumb mais me anima.`},
+ ficha:()=>{const th=s.thumbType!==''?THUMB[+s.thumbType]:null;const lab=v=>v==null?'(sem resposta)':SC.find(o=>o[0]===v)[1];
+  const est=ESTILO.map(e=>{const o=e[2].find(x=>x[0]===s.est[e[0]]);return `- ${e[1]} ${o?o[1]:'(a definir)'}`}).join('\n');
+  const depois=s.pub?`O vídeo já está no ar.\n\n`+LK.map(c=>`**${c[1]}**\n${c[3].map(x=>`- ${x[1]} → ${lab(lv(x[0]))}`).join('\n')}`).join('\n\n')+`\n\n- Veredito que eu escolhi: ${s.veredito||'(a definir)'}\n- Próxima ação: ${s.acao||'(a definir)'}`:'O vídeo ainda não foi publicado.';
+  return `# Gere a ficha do meu canal no YouTube\n\n${ctx}\n\nAbaixo estão todas as minhas respostas. Quero que você transforme isso numa ficha do canal visual, bonita e fácil de ler, que eu possa salvar, imprimir e seguir.\n\n## Minhas respostas\n\n### 1. Território\n\n- Meu perfil: ${s.tipo==='sei'?'Arquiteto (já sei o que quero falar)'+(s.ideia?`. Minha ideia: ${s.ideia}`:''):s.tipo==='nao'?'Explorador (ainda não sei sobre o que falar)':'(a definir)'}\n\n${answers()}\n\n- Território: ${s.terr||'(a definir)'}\n\n### 2. Formato\n\n- Formato: ${fmt()||'(a definir)'}\n${est}\n- Como as imagens vão ser feitas: ${s.imgs.join(', ')||'(a definir)'}\n\n### 3. Primeiro vídeo\n\n- Big idea: ${s.big||'(a definir)'}\n- Modelos de título que eu gostei: ${s.tpls.length?s.tpls.map(i=>TIT[i]).join(' | '):'(nenhum)'}\n- Título: ${s.tit||'(a definir)'}\n- Estilo de thumb: ${th?`${th[0]} (${th[1]})`:'(a definir)'}\n- O que aparece na thumb: ${s.thumb||'(a definir)'}\n\n### Depois de publicar\n\n${depois}\n\n## Formato da entrega\n\nQuero um documento visual, não texto corrido no chat. Use a primeira opção que você conseguir fazer:\n\n1. **Um arquivo PDF** de 1 ou 2 páginas, pronto pra baixar.\n2. Se você não consegue criar arquivos: **uma página HTML de arquivo único** (num artifact, canvas ou bloco de código) que eu consiga abrir no navegador e salvar em PDF com Ctrl+P.\n3. Se nenhuma das duas for possível: um texto bem formatado, com títulos e listas, pronto pra colar no Google Docs, e me diga isso no início.\n\nVisual: fundo branco, texto preto e detalhes em vermelho. No topo, o título "Ficha do canal · Regra 3-3-3". Os três blocos (Território, Formato, Primeiro vídeo) separados em cartões, com bastante espaço e frases curtas.\n\n## O que a ficha precisa ter\n\nEstas seções, nesta ordem:\n\n1. **Meu canal em uma frase:** território, formato e estilo juntos numa frase.\n2. **Território:** o território e por que ele combina comigo, a partir das minhas respostas.\n3. **Formato e estilo de produção:** o formato, se eu apareço, como eu falo, como as imagens são feitas, e 3 dicas práticas pra gravar assim com pouco equipamento.\n4. **Meu primeiro vídeo:**\n   - a big idea, reescrita de forma clara;\n   - como o vídeo vai ser: uma estrutura em tópicos (abertura, desenvolvimento e fechamento), em 5 a 8 linhas;\n   - título: o meu e mais 2 opções no mesmo estilo;\n   - thumb: o estilo escolhido e uma descrição do que aparece nela (composição e um texto de até 3 palavras), completando o título sem repetir.\n5. **Depois de publicar:** se o vídeo já estiver no ar, resuma o veredito e os próximos passos. Se não estiver, liste as frases que eu vou responder uns 10 dias depois de publicar (de "discordo muito" a "concordo muito"):\n${LK.map(c=>c[3].map(x=>`   - ${x[1]}`).join('\n')).join('\n')}\n6. **Feche a ficha com este bloco, exatamente assim:**\n\n> **E depois do primeiro vídeo?** A Regra 3-3-3 te leva até o primeiro vídeo. Do segundo em diante, O Plano de 10 semanas, do Lutz, guia cada vídeo em 7 etapas, da ideia à postagem, com aulas e ferramentas como a lista de formatos e os templates de título. Conheça O Plano: ${PLANO}\n\nRegras:\n- Use só o que eu respondi. Onde faltar informação, escreva "a definir" em vez de inventar.\n- Não prometa resultados, views ou crescimento garantido.\n- Escreva em português do Brasil, de forma direta.`},
+ big:()=>`# Me ajude a criar a big idea do primeiro vídeo do meu canal\n\n${ctx}\n\n## O que eu já defini\n\n- Território: ${s.terr||'(ainda não defini)'}\n- Formato: ${fmt()||'(ainda não defini)'}\n- Estilo de produção: ${estilo()||'(ainda não defini)'}\n\n## Minhas respostas sobre mim\n\n${answers()}\n\n## O que é a big idea\n\nÉ a ideia central do vídeo: sobre o que ele é e como ele vai ser, em uma ou duas frases. É o que faz alguém querer assistir. Esse primeiro vídeo é um teste, então precisa dar pra gravar sozinho, em pouco tempo, com o que eu já tenho.\n\n## O que eu preciso\n\n${s.big?`- Minha ideia atual é: "${s.big}". Me ajude a deixá-la mais clara e mais interessante.\n- Depois, sugira mais 3 alternativas.`:'- Sugira 5 big ideas diferentes, cada uma em até duas frases.'}\n- Para cada ideia, diga em uma linha por que alguém clicaria.\n- Me pergunte qual mais me anima antes de desenvolver.`
+};
+const linksUI=()=>`<label class="f" for="linkIn">Links de canais ou vídeos<span>Cole um link e toque em Adicionar. Pode colocar vários.</span></label>
+ <div class="addrow"><input type="url" id="linkIn" inputmode="url" placeholder="https://youtube.com/@canal" aria-describedby="linkErr"><button class="btn" id="addLink">Adicionar</button></div>
+ <p class="err" id="linkErr" role="alert"></p>
+ <ul class="links" id="links">${s.links.map((l,i)=>`<li><a href="${esc(l)}" target="_blank" rel="noopener">${esc(l)}</a><button class="x" data-rmlink="${i}" aria-label="Remover link">×</button></li>`).join('')}</ul>`;
+const addLink=()=>{const f=document.getElementById('linkIn'),e=document.getElementById('linkErr');let v=f.value.trim();
+  if(!v){e.textContent='Cole um link primeiro.';return}
+  if(!/^https?:\/\//i.test(v))v='https://'+v;
+  try{const u=new URL(v);if(!u.hostname.includes('.'))throw 0}catch(x){e.textContent='Esse link não parece válido.';return}
+  e.textContent='';if(!s.links.includes(v))s.links=[...s.links,v];save();render();const n=document.getElementById('linkIn');if(n)n.focus()};
+const tplchips=()=>TIT.map((t,i)=>{const on=s.tpls.includes(i);return `<button class="chipb ${on?'on':''}" data-tpl="${i}" aria-pressed="${on}">${esc(t)}</button>`}).join('');
+const aiBtn=k=>`<div class="ai"><button class="btn sm" data-ai="${k}">Copiar pra IA</button><span class="note" id="ai-${k}-msg">Copia um texto com as suas respostas pra colar no ChatGPT, Claude ou na IA que você usa.</span><textarea id="ai-${k}-box" readonly aria-label="Texto pra IA" style="display:none"></textarea></div>`;
+const LK=[['r','Resultado','Responda uns 10 dias depois de publicar.',[['r1','Depois de 10 dias no ar, o vídeo performou melhor do que eu esperava.'],['r2','Alguém reagiu e isso me animou: um comentário, um inscrito, uma mensagem.']]],['v','Vontade de repetir','A primeira frase é sobre o território, não só sobre o tema desse vídeo: ela diz se você continua nele ou muda.',[['v1','Gostei de falar sobre o meu território, o assunto do canal.'],['v2','Me senti à vontade produzindo desse jeito: com esse formato e esse estilo.']]],['e','Esforço','',[['e2','Fazer esse vídeo foi mais fácil do que eu pensava.'],['e3','O tempo que gastei, do roteiro à postagem, coube na minha semana.'],['e1','Consigo repetir esse trabalho no meu dia a dia sem me esgotar.']]]];
+const SC=[[-2,'Discordo muito'],[-1,'Discordo'],[0,'Neutro'],[1,'Concordo'],[2,'Concordo muito']];
+const lv=k=>s.lk[k];
+const allLk=()=>LK.every(c=>c[3].every(x=>lv(x[0])!=null));
+const suggest=()=>{if(!allLk())return null;const tema=lv('v1'),form=lv('v2'),rot=Math.round((lv('e1')+lv('e2')+lv('e3'))/3),res=Math.min(lv('r1'),lv('r2'));let v,t;
+  if(tema<0){v='Recomeçar';t='Você não curtiu falar sobre esse território. Volte ao bloco 1 e explore outro.'}
+  else if(form<0){v='Ajustar';t='O assunto te interessa, mas o jeito de produzir não. Mude o formato ou o estilo de produção no próximo vídeo.'}
+  else if(rot<0){v='Ajustar';t='Você quer repetir, mas do jeito que foi não cabe na sua rotina. Simplifique a produção do próximo vídeo.'}
+  else if(tema>0&&rot>=0){v='Continuar';t='Você gostou e cabe na sua rotina. Faça o segundo vídeo do mesmo jeito.'}
+  else {v='Continuar';t='Suas respostas ficaram no meio. Faça mais dois vídeos e responda de novo: um vídeo só ainda diz pouco.'}
+  if(res<0&&v==='Continuar')t+=' Poucas views num primeiro vídeo, sozinhas, não dizem que o território é ruim.';
+  if(lv('r1')>0&&(tema<0||form<0))t+=' O vídeo foi bem, mas sem vontade de repetir fica difícil manter o canal.';
+  return {v,t}};
+
+const sl=(id,k,label,q,val)=>`<div class="sl"><label for="${id}">${label}${q?` <span>· ${q}</span>`:''}</label><input type="range" id="${id}" data-k="${k}" min="0" max="10" step="1" value="${val}"><output id="${id}o">${val}</output></div>`;
+const txt=(id,k,label,sub,val,ph='')=>`<label class="f" for="${id}">${label}${sub?`<span>${sub}</span>`:''}</label><input type="text" id="${id}" data-k="${k}" value="${esc(val)}" placeholder="${esc(ph)}">`;
+const qhead=(n,t,d)=>`<div class="qh"><span class="num" aria-hidden="true">${n}</span><div><b>${t}</b>${d?`<small>${d}</small>`:''}</div></div>`;
+
+const steps=[
+()=>`<p class="dec">Bloco 1 · 3 perguntas</p><h2>Sobre o que eu gravaria?</h2><p class="how">Aqui você não escolhe um nicho. Você acha um território: uma área ampla, onde cabem vários vídeos. O recorte vem depois, no vídeo teste.</p>
+ <div class="pick2"><button class="opt ${s.tipo==='sei'?'on':''}" data-tipo="sei" aria-pressed="${s.tipo==='sei'}"><b>Arquiteto</b><span>Já sei o que quero falar. Tenho a planta do canal na cabeça.</span></button>
+ <button class="opt ${s.tipo==='nao'?'on':''}" data-tipo="nao" aria-pressed="${s.tipo==='nao'}"><b>Explorador</b><span>Não faço ideia. Vou descobrir andando.</span></button></div>
+ ${s.tipo?`${s.tipo==='sei'?`<div class="blk">${txt('ideia','ideia','A ideia que você tem em mente','As 3 perguntas mostram se o seu território é maior do que ela.',s.ideia)}</div>`:''}
+ <div class="blk"><h3>As 3 perguntas</h3><p>Responda do jeito que vier, separando as ideias por vírgula.</p>
+ ${Q.map((q,i)=>`<div class="qbox">${qhead(i+1,q[0],'Se travar: '+q[1])}<textarea id="q${i}" data-k="q.${i}" aria-label="${esc(q[0])}">${esc(s.q[i])}</textarea>${i===1?linksUI():''}</div>`).join('')}</div>
+ <div class="blk"><h3>Seu território</h3><p>Uma área ampla, onde cabem vários vídeos. Se não estiver claro, peça ajuda pra uma IA: o texto já vai com as suas respostas.</p>
+ ${aiBtn('terr')}
+ ${txt('terr','terr','Território','Cole aqui o território que a IA sugeriu, ou escreva o seu.',s.terr,'Ex.: música e criatividade')}</div>`:''}`,
+()=>`<p class="dec">Bloco 2 · 3 perguntas</p><h2>Como eu gravaria?</h2><p class="how">Duas camadas: o formato e o estilo de produção. Um vlog pode ser gravado falando pra câmera, só com imagens de rua ou mostrando as mãos fazendo alguma coisa. É o mesmo formato, com estilos diferentes.</p>
+ <div class="blk"><h3>Formato</h3><p>Escolha o que você mais teria vontade de assistir se fosse de outra pessoa. Pode marcar mais de um.</p>
+ <div class="menu">${[...FORMATOS,['Outro','Escreva o seu.']].map(f=>`<button class="opt ${s.formatos.includes(f[0])?'on':''}" data-fmt="${esc(f[0])}" aria-pressed="${s.formatos.includes(f[0])}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join('')}</div>
+ ${s.formatos.includes('Outro')?txt('formatoOutro','formatoOutro','Seu formato','',s.formatoOutro):''}
+ <p class="note">Quer ver vídeos de referência de cada formato? A Lista de Formatos completa, com mais de 100 exemplos, está n'<a href="${PLANO}" target="_blank" rel="noopener">O Plano</a>.</p></div>
+ <div class="blk"><h3>Estilo de produção: 3 perguntas</h3>
+ ${ESTILO.map((e,i)=>`<div class="qbox">${qhead(i+1,e[1],'')}<div class="seg" role="group" aria-label="${esc(e[1])}">${e[2].map(o=>`<button class="${s.est[e[0]]===o[0]?'on':''}" data-est="${e[0]}" data-v="${o[0]}" aria-pressed="${s.est[e[0]]===o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}
+ <div class="qbox">${qhead(3,'Como as imagens vão ser feitas?','Pode marcar mais de um.')}<div class="chips" style="margin-top:10px">${IMGS.map(m=>{const on=s.imgs.includes(m[0]);return `<button class="chipb ${on?'on':''}" data-img="${esc(m[0])}" aria-pressed="${on}">${m[0]}${m[1]?` <span style="font-weight:400;opacity:.75">· ${m[1]}</span>`:''}</button>`}).join('')}</div></div>
+ ${fmt()||estilo()?`<div class="hint"><small>Seu formato</small><b>${esc(fmt()||'—')}</b>${estilo()?` · ${esc(estilo())}`:''}</div>`:''}</div>`,
+()=>{const after=s.pub?`<div class="blk"><h3>Os 3 critérios</h3><p>Responda o quanto você concorda com cada frase.</p>
+ ${LK.map(c=>`<h4 class="crit">${c[1]}</h4>${c[2]?`<p class="note" style="margin:0">${c[2]}</p>`:''}${c[3].map(x=>`<div class="lk"><p>${x[1]}</p><div class="seg" role="group" aria-label="${esc(x[1])}">${SC.map(o=>`<button class="${lv(x[0])===o[0]?'on':''}" data-lk="${x[0]}" data-v="${o[0]}" aria-pressed="${lv(x[0])===o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}`).join('')}</div>
+ <div class="blk"><h3>Veredito</h3>${(()=>{const g=suggest();return g?`<div class="hint"><small>Sugestão pelas suas respostas</small><b>${g.v}.</b> ${g.t}</div><p class="note">É só uma sugestão: escolha abaixo o que você vai fazer.</p>`:'<p class="note">Responda as frases acima pra ver a sugestão.</p>'})()}
+ <div class="pick3" style="margin-top:10px">${VER.map(v=>{const g=suggest();return `<button class="opt ${s.veredito===v[0]?'on':''}" data-ver="${v[0]}" aria-pressed="${s.veredito===v[0]}"><b>${v[0]}${g&&g.v===v[0]?' <span class="tag">Sugerido</span>':''}</b><span>${v[1]}</span></button>`}).join('')}</div>
+ ${txt('acao','acao','Próxima ação','O que você faz agora, na prática.',s.acao,'Gravar o segundo vídeo até sexta')}</div>
+ <div class="plano"><small>E depois do primeiro vídeo?</small><h3>O Plano de 10 semanas</h3><p>A ficha te leva até o primeiro vídeo. O Plano é o que eu uso do segundo vídeo em diante: cada vídeo passa por 7 etapas, da ideia à postagem, com aulas, a lista de formatos, os templates de título e as ferramentas de análise.</p><a class="btn pri" href="${PLANO}" target="_blank" rel="noopener">Conhecer O Plano</a></div>`
+ :`<div class="later"><b>O veredito fica pendente</b>Ele só aparece depois que o vídeo estiver no ar. Quando publicar, marque acima e volte aqui.</div>`;
+ return `<p class="dec">Bloco 3 · 3 critérios</p><h2>Meu primeiro vídeo</h2><p class="how">Tem coisa que você pode passar um mês tentando descobrir no papel e que vai descobrir em uma tarde gravando. O próximo passo não é planejar mais. É publicar.</p>
+ <div class="moment">Antes de publicar · 3 definições</div>
+ <div class="qbox">${qhead(1,'A big idea',`Sobre o que é o vídeo e como ele vai ser, em uma ou duas frases. É a ideia que faz alguém querer assistir.`)}${aiBtn('big')}<textarea id="big" data-k="big" aria-label="A big idea">${esc(s.big)}</textarea></div>
+ <div class="qbox">${qhead(2,'Título','Marque os modelos que você gostou e peça pra IA adaptar pra sua big idea. Troque o que está entre colchetes pelo seu vídeo.')}<div class="chips" id="tpls" style="margin-top:10px">${tplchips()}</div><p class="note">São 10 de 383 templates tirados de vídeos que viralizaram. Os outros estão n'<a href="${PLANO}" target="_blank" rel="noopener">O Plano</a>.</p>${aiBtn('tit')}<input type="text" id="tit" data-k="tit" value="${esc(s.tit)}" placeholder="Título" aria-label="Título"></div>
+ <div class="qbox">${qhead(3,'Thumb','A thumb completa o título, não repete. Escolha um estilo: ele também vai no texto pra IA, acima. São os estilos que mais aparecem nos vídeos outliers d\'O Plano.')}<div class="menu" style="margin-top:10px">${THUMB.map((t,i)=>`<button class="opt thumbopt ${s.thumbType===String(i)?'on':''}" data-th="${i}" aria-pressed="${s.thumbType===String(i)}">${t[2]}<b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}</div><input type="text" id="thumb" data-k="thumb" value="${esc(s.thumb)}" placeholder="O que aparece na thumb" aria-label="Thumb"></div>
+ <label class="chk"><input type="checkbox" id="pub" data-k="pub" ${s.pub?'checked':''}><span><b style="font-weight:500">O vídeo está no ar</b><small>Marque depois de publicar. Aí aparecem os três critérios do veredito.</small></span></label>
+ <div class="moment">Depois de publicar · Eu faria o segundo vídeo?</div>${after}
+ <div class="gen"><small>Sua ficha pronta</small><h3>Veja a sua ficha completa</h3><p>Monta uma imagem da sua ficha, com tudo o que você escolheu, pra salvar e consultar quando for gravar.</p>
+ <div class="genbtns"><button class="btn pri" id="mkSheet">Ver minha ficha</button><button class="btn dlb" id="dlPdf" hidden>Baixar PDF</button><button class="btn dlb" id="dlPng" hidden>Baixar imagem</button></div>
+ <p class="note" id="sheetMsg"></p>
+ <div id="sheetOut"></div>
+ <details class="aiopt"><summary>Quer que uma IA revise a ficha?</summary>${aiBtn('ficha').replace('>Copiar pra IA<','>Copiar ficha pra IA<')}</details></div></div>`}
+];
+
+const after3=()=>{};
+
+const rows=()=>{
+  const head=i=>`<small><span class="three">${BLOCKS[i][0]}</span> · ${BLOCKS[i][1]}</small>`;
+  const val=v=>v?`<b>${esc(v)}</b>`:`<b class="empty">—</b>`;
+  const r0=`${head(0)}${val(s.terr)}`;
+  const r1=`${head(1)}${val(fmt())}${estilo()?`<em>${esc(estilo())}</em>`:''}`;
+  const vt=s.big||s.tit||s.thumbType!==''?`${s.big?`<b>${esc(s.big)}</b>`:''}${s.tit?`<em>Título: ${esc(s.tit)}</em>`:''}${s.thumbType!==''?`<em>Estilo de thumb: ${esc(THUMB[+s.thumbType][0])}</em>`:''}${s.thumb?`<em>Thumb: ${esc(s.thumb)}</em>`:''}${s.pub?'<em>No ar</em>':''}`:val('');
+  const vd=!s.pub?'<span class="pend">Pendente até o vídeo ir ao ar</span>':s.veredito?`<b>${esc(s.veredito)}</b>${s.acao?`<em>Próxima ação: ${esc(s.acao)}</em>`:''}`:'<span class="pend">Escolha o veredito</span>';
+  const r2=`${head(2)}<div class="part"><small>Primeiro vídeo</small>${vt}</div><div class="part"><small>Veredito</small>${vd}</div>`;
+  document.getElementById('rows').innerHTML=[r0,r1,r2].map((h,i)=>`<button class="row ${i===s.step?'on':''}" data-go="${i}">${h}</button>`).join('');
+  document.getElementById('steps').innerHTML=BLOCKS.map((b,i)=>`<button class="${i===s.step?'on':''} ${done(i)?'done':''}" data-go="${i}" aria-current="${i===s.step?'step':'false'}">${i+1}. ${b[1]}</button>`).join('');
+  document.getElementById('prog').style.width=((s.step+1)/3*100)+'%'};
+
+const render=()=>{const a=document.activeElement?.id,st=document.getElementById('step');
+  st.innerHTML=steps[s.step]()+
+   `<div class="nav">${s.step>0?`<button class="btn" data-go="${s.step-1}">← ${BLOCKS[s.step-1][1]}</button>`:'<span></span>'}${s.step<2?`<button class="btn pri" data-go="${s.step+1}">${BLOCKS[s.step+1][1]} →</button>`:''}</div>`;
+  after3();rows();
+  if(a){const e=document.getElementById(a);if(e&&st.contains(e))e.focus()}};
+
+const set=(path,val)=>{const p=path.split('.');let o=s;for(let i=0;i<p.length-1;i++)o=o[isNaN(p[i])?p[i]:+p[i]];const k=p[p.length-1];o[isNaN(k)?k:+k]=val};
+
+document.addEventListener('keydown',e=>{if(e.target.id==='linkIn'&&e.key==='Enter'){e.preventDefault();addLink()}});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(t.id==='linkIn'){document.getElementById('linkErr').textContent='';return}
+  if(!k)return;
+  if(t.type==='checkbox')set(k,t.checked);
+  else if(t.type==='range'){set(k,+t.value);const o=document.getElementById(t.id+'o');if(o)o.textContent=t.value}
+  else set(k,t.value);
+  save();
+  if(k==='pub'){render();return}
+  after3();rows()});
+
+let armed=false;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go!=null){s.step=+b.dataset.go;save();render();try{window.scrollTo({top:0,behavior:'smooth'})}catch(err){}return}
+  if(b.dataset.tipo){s.tipo=b.dataset.tipo;save();render();return}
+  if(b.dataset.fmt){const f=b.dataset.fmt;s.formatos=s.formatos.includes(f)?s.formatos.filter(x=>x!==f):[...s.formatos,f];save();render();return}
+  if(b.dataset.lk){const k=b.dataset.lk,v=+b.dataset.v;s.lk={...s.lk,[k]:s.lk[k]===v?undefined:v};save();render();return}
+  if(b.dataset.img){const m=b.dataset.img;s.imgs=s.imgs.includes(m)?s.imgs.filter(x=>x!==m):[...s.imgs,m];save();render();return}
+  if(b.dataset.est){s.est[b.dataset.est]=s.est[b.dataset.est]===b.dataset.v?'':b.dataset.v;save();render();return}
+  if(b.dataset.ai){const k=b.dataset.ai,t=PROMPTS[k](),m=document.getElementById('ai-'+k+'-msg'),bx=document.getElementById('ai-'+k+'-box');
+    const fb=()=>{bx.value=t;bx.style.display='block';bx.focus();bx.select();m.textContent='Selecione o texto abaixo, copie e cole na sua IA.'};
+    try{navigator.clipboard.writeText(t).then(()=>{m.textContent='Copiado. Cole na sua IA e traga a resposta pra cá.';bx.style.display='none'},fb)}catch(err){fb()}return}
+  if(b.id==='mkSheet'){showSheet();return}
+  if(b.id==='seeSheet'){s.step=2;save();render();showSheet();return}
+  if(b.id==='dlPdf'){saveFile('pdf');return}
+  if(b.id==='dlPng'){saveFile('png');return}
+  if(b.id==='addLink'){addLink();return}
+  if(b.dataset.rmlink!=null){s.links=s.links.filter((_,i)=>i!==+b.dataset.rmlink);save();render();return}
+  if(b.dataset.tpl!=null){const i=+b.dataset.tpl;s.tpls=s.tpls.includes(i)?s.tpls.filter(x=>x!==i):[...s.tpls,i];save();document.getElementById('tpls').innerHTML=tplchips();return}
+  if(b.dataset.th!=null){const i=b.dataset.th;s.thumbType=s.thumbType===i?'':i;if(s.thumbType&&!s.thumb)s.thumb=THUMB[+i][1];save();render();return}
+  if(b.dataset.ver){s.veredito=s.veredito===b.dataset.ver?'':b.dataset.ver;save();render();return}
+  if(b.id==='clearEx'){s=blank();save();render();return}
+  if(b.id==='reset'){if(!armed){armed=true;b.textContent='Apagar mesmo? Clique de novo';setTimeout(()=>{armed=false;b.textContent='Apagar tudo'},4000);return}
+    armed=false;b.textContent='Apagar tudo';s=blank();save();render();return}
+  if(b.id==='copy'){const L=[PROMPTS.ficha()];
+    const t=L.join('\n'),msg=document.getElementById('copied'),box=document.getElementById('copyBox');
+    const fb=()=>{box.value=t;box.style.display='block';box.focus();box.select();msg.textContent='Selecione o texto abaixo e copie.'};
+    try{navigator.clipboard.writeText(t).then(()=>{msg.textContent='Ficha copiada.';box.style.display='none'},fb)}catch(err){fb()}}});
+
+const COL={'var(--ink)':'#0f0f0f','var(--soft)':'#8a8a8a','var(--red)':'#ff0033','var(--chiph)':'#e5e5e5','var(--bg)':'#ffffff'};
+const svgImg=i=>new Promise(res=>{let x=THUMB[i][2];Object.keys(COL).forEach(k=>{x=x.split(k).join(COL[k])});x=x.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" ').replace('aria-hidden="true">','aria-hidden="true"><rect width="160" height="90" fill="#f2f2f2"/>');const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)});
+let sheetCanvas=null,dl=null;
+const makeSheet=async()=>{try{await document.fonts.load('700 40px Roboto');await document.fonts.load('400 24px Roboto')}catch(e){}
+  const W=1200,PAD=64,IN=W-PAD*2,c=document.createElement('canvas');c.width=W;c.height=4000;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.textBaseline='top';
+  const F=(w,sz)=>`${w} ${sz}px Roboto, Arial, sans-serif`;
+  const lines=(t,f,mw)=>{x.font=f;const out=[];String(t).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(wd=>{const tr=ln?ln+' '+wd:wd;if(x.measureText(tr).width>mw&&ln){out.push(ln);ln=wd}else ln=tr});out.push(ln)});return out};
+  const txt=(t,X,Y,f,col,mw,lh)=>{const L=lines(t,f,mw);x.fillStyle=col;x.font=f;L.forEach((l,i)=>x.fillText(l,X,Y+i*lh));return Y+L.length*lh};
+  const rr=(X,Y,w,hh,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+hh,r);x.arcTo(X+w,Y+hh,X,Y+hh,r);x.arcTo(X,Y+hh,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const nd='a definir';let y=PAD;
+  x.font=F(700,22);const pw=x.measureText('REGRA 3-3-3').width+28;x.fillStyle='#ff0033';rr(PAD,y,pw,40,6);x.fill();x.fillStyle='#fff';x.fillText('REGRA 3-3-3',PAD+14,y+9);y+=60;
+  y=txt('Ficha do canal',PAD,y,F(700,72),'#0f0f0f',IN,80);
+  const d=new Date();y=txt(`Feita em ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`,PAD,y+6,F(400,24),'#606060',IN,32)+28;
+  const card=(label,draw)=>{const y0=y;y+=32;x.font=F(700,22);x.fillStyle='#d4002a';x.fillText(label,PAD+32,y);y+=40;draw(PAD+32,IN-64);y+=32;x.strokeStyle='#e5e5e5';x.lineWidth=2;rr(PAD,y0,IN,y-y0,16);x.stroke();y+=24};
+  const kv=(k,v,X,mw)=>{y=txt(k,X,y,F(400,22),'#606060',mw,30);y=txt(v||nd,X,y+2,F(500,28),v?'#0f0f0f':'#9a9a9a',mw,38)+14};
+  card('3 PERGUNTAS · TERRITÓRIO',(X,mw)=>{y=txt(s.terr||nd,X,y,F(700,44),s.terr?'#0f0f0f':'#9a9a9a',mw,54)+10;y=txt(`Perfil: ${s.tipo==='sei'?'Arquiteto':s.tipo==='nao'?'Explorador':nd}`,X,y,F(400,24),'#606060',mw,32)});
+  card('3 PERGUNTAS · FORMATO',(X,mw)=>{y=txt(fmt()||nd,X,y,F(700,44),fmt()?'#0f0f0f':'#9a9a9a',mw,54)+16;
+    ESTILO.forEach(e=>{const o=e[2].find(z=>z[0]===s.est[e[0]]);kv(e[1],o?o[1]:'',X,mw)});kv('Como as imagens vão ser feitas?',s.imgs.join(' + '),X,mw)});
+  const th=s.thumbType!==''?+s.thumbType:-1,im=th>=0?await svgImg(th):null;
+  card('PRIMEIRO VÍDEO',(X,mw)=>{kv('Big idea',s.big,X,mw);kv('Título',s.tit,X,mw);
+    y=txt('Thumb',X,y,F(400,22),'#606060',mw,30)+6;const y1=y,tw=320;
+    if(im){x.drawImage(im,X,y,tw,180);x.strokeStyle='#e5e5e5';x.strokeRect(X,y,tw,180)}
+    const tx=im?X+tw+28:X,tmw=im?mw-tw-28:mw;let yy=txt(th>=0?THUMB[th][0]:nd,tx,y,F(700,28),th>=0?'#0f0f0f':'#9a9a9a',tmw,36)+6;yy=txt(s.thumb||'',tx,yy,F(400,24),'#303030',tmw,32);y=Math.max(yy,im?y1+180:yy)+8});
+  card('VEREDITO',(X,mw)=>{if(s.pub&&s.veredito){y=txt(s.veredito,X,y,F(700,44),'#0f0f0f',mw,54)+10;if(s.acao)y=txt('Próxima ação: '+s.acao,X,y,F(400,26),'#303030',mw,34)}
+    else y=txt('Pendente. Responda uns 10 dias depois de publicar o vídeo: é aí que você descobre se faria o segundo.',X,y,F(400,26),'#606060',mw,36)});
+  const y0=y+8;x.fillStyle='#0f0f0f';rr(PAD,y0,IN,170,16);x.fill();
+  x.font=F(700,22);x.fillStyle='#ff0033';x.fillText('E DEPOIS DO PRIMEIRO VÍDEO?',PAD+32,y0+30);
+  x.font=F(700,38);x.fillStyle='#fff';x.fillText('O Plano de 10 semanas',PAD+32,y0+66);
+  x.font=F(400,24);x.fillStyle='#cfcfcf';x.fillText('curious.com.br/oplano',PAD+32,y0+118);
+  y=y0+170+PAD;
+  const out=document.createElement('canvas');out.width=W;out.height=y;out.getContext('2d').drawImage(c,0,0);return out};
+const showSheet=async()=>{const msg=document.getElementById('sheetMsg'),o=document.getElementById('sheetOut');if(!o)return;msg.textContent='Montando a sua ficha…';
+  try{sheetCanvas=await makeSheet();const img=document.createElement('img');img.alt='Ficha do canal';img.className='sheet';img.src=sheetCanvas.toDataURL('image/png');o.replaceChildren(img);
+    msg.textContent=dl?'Pronto. Baixe em PDF ou como imagem.':'Pronto. Pra salvar: no celular, segure a imagem; no computador, clique com o botão direito e escolha "Salvar imagem".';
+    document.getElementById('dlPdf').hidden=!dl;document.getElementById('dlPng').hidden=!dl;img.scrollIntoView({behavior:'smooth',block:'start'})}
+  catch(e){msg.textContent='Não deu pra montar a imagem aqui. Use "Copiar ficha pra IA" abaixo.'}};
+const loadPdf=()=>window.jspdf?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+const saveFile=async(kind)=>{const msg=document.getElementById('sheetMsg');if(!dl||!sheetCanvas)return;
+  try{let data,name;if(kind==='png'){data=await new Promise(r=>sheetCanvas.toBlob(r,'image/png'));name='Ficha do canal.png'}
+    else{await loadPdf();const W=sheetCanvas.width,H=sheetCanvas.height,pdf=new window.jspdf.jsPDF({unit:'px',format:[W,H],orientation:H>W?'portrait':'landscape',hotfixes:['px_scaling']});pdf.addImage(sheetCanvas.toDataURL('image/png'),'PNG',0,0,W,H);data=pdf.output('blob');name='Ficha do canal.pdf'}
+    await dl.save({filename:name,data});msg.textContent='Arquivo salvo.'}
+  catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'Download cancelado.':c==='rate_limited'?'Espere um instante e tente de novo.':c==='host_unavailable'?'Este app não salva arquivos. Abra a ficha num navegador ou salve a imagem.':'Não deu pra baixar aqui. Salve a imagem: segure ou clique com o botão direito nela.'}};
+const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  s=Object.assign(blank(),(d&&d.est?d:null)||saved||{});render()};
+const h=window.claude?.hot;
+h?.snapshot?.(()=>s);
+h?.ready?h.ready(start):start(h?.data??{});
+(async()=>{if(!window.claude){dl={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return {status:'saved'}}};return}
+  try{dl=await window.claude.use('downloads')}catch(e){dl=null}})();
+}
+</script>
+</body>
+</html>
